@@ -64,6 +64,7 @@ The API abstraction allows registering routes for caching and urls for precachin
 * `$route`: Route regular expression, without delimiters.
 * `$args`: An array of additional route arguments as `$key => $value` pairs:
   * `$strategy`: Required. Strategy, can be `WP_Service_Worker_Caching_Routes::STRATEGY_NETWORK_FIRST`, `WP_Service_Worker_Caching_Routes::STRATEGY_CACHE_FIRST`, `WP_Service_Worker_Caching_Routes::STRATEGY_STALE_WHILE_REVALIDATE`, `WP_Service_Worker_Caching_Routes::STRATEGY_CACHE_ONLY`, `WP_Service_Worker_Caching_Routes::STRATEGY_NETWORK_ONLY`. 
+  * For more information about the behavior of the strategies, please see [Workbox Strategies](https://developers.google.com/web/tools/workbox/modules/workbox-strategies).
   * ℹ️ Typically navigation requests and theme/plugin assets should use the network-first strategy; uploaded files may use the cache-first strategy. It is not currently recommended to use the stale-while-revalidate strategy for navigation requests because there is no mechanism in place yet to inform the user that an update is available (see [#217](https://github.com/GoogleChromeLabs/pwa-wp/issues/217)).
   * `$cache_name`: Name to use for the cache.
   * `$plugins`: Array of plugins with configuration. The key of each plugin in the array must match the plugin's name. See https://developers.google.com/web/tools/workbox/guides/using-plugins#workbox_plugins.
