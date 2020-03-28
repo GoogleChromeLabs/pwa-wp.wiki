@@ -56,7 +56,7 @@ add_action( 'wp_admin_service_worker', 'register_baz_service_worker_script' );
 
 See [labeled GitHub issues](https://github.com/GoogleChromeLabs/pwa-wp/issues?q=label%3Aservice-workers) and see WordPress core tracking ticket [#36995](https://core.trac.wordpress.org/ticket/36995).
 
-### Integrations ###
+## Integrations ##
 The plugin bundles several experimental integrations that are kept separate from the service worker core code. These integrations act as examples and proof-of-concept to achieve certain goals. While all of them are generally applicable and recommended to truly benefit from service workers, they are not crucial for the core API.
 
 All these integrations are hidden behind a feature flag. To enable them, you can add `service_worker` theme support:
@@ -81,7 +81,7 @@ add_theme_support(
 );
 ```
 
-### Caching ###
+## Caching ##
 Service Workers in the feature plugin are using [Workbox](https://developers.google.com/web/tools/workbox/) to power a higher-level PHP abstraction for themes and plugins to indicate the routes and the caching strategies in a declarative way. Since only one handler can be used per one route then conflicts are also detected and reported in console when using debug mode.
 
 The API abstraction allows registering routes for caching and urls for precaching using the following two functions:
@@ -148,7 +148,7 @@ page would work when using a navigation caching strategy, but it is no longer ne
 [improved performance](https://developers.google.com/web/updates/2017/02/navigation-preload). Disabling navigation
 preload is only relevant when you are developing an app shell.
 
-### Offline / 500 error handling ###
+## Offline / 500 error handling ##
 The feature plugins offers improved offline experience by displaying a custom template when user is offline instead of the default message in browser. Same goes for 500 errors -- a template is displayed together with error details.
 
 Themes can override the default template by using `error.php`, `offline.php`, and `500.php` in you theme folder. `error.php` is a general template for both offline and 500 error pages and it is overridden by `offline.php` and `500.php` if they exist.
@@ -172,12 +172,12 @@ wp_service_worker_error_details_template(
 );
 ```
 
-### Offline Commenting ###
+## Offline Commenting ##
 Another feature improving the offline experience is Offline Commenting implemented leveraging [Workbox Background Sync API](https://developers.google.com/web/tools/workbox/modules/workbox-background-sync).
 
 In case of submitting a comment and being offline (failing to fetch) the request is added to a queue and once the browsers "thinks" the connectivity is back then Sync is triggered and all the commenting requests in the queue are replayed. This meas that the comment will be resubmitted once the connection is back.
 
-### Available actions and filters ###
+## Available actions and filters ##
 Here is a list of all available actions and filters added by the feature plugin.
 
 **Filters:**
