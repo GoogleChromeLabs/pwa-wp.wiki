@@ -35,7 +35,7 @@ A `rel=manifest` link to this endpoint is added at `wp_head`.
 The manifest is populated with default values including:
 
 * `name`: the site title from `get_option('blogname')`
-* `short_name`: truncated site title
+* `short_name`: copied from site title if not greater than [12 characters](https://developers.google.com/web/tools/lighthouse/audits/manifest-contains-short_name)
 * `description`: the site tagline from `get_option('blogdescription')`
 * `lang`: the site language from `get_bloginfo( 'language' )`
 * `dir`: the site language direction from `is_rtl()`
