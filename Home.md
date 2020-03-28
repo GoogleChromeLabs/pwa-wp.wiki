@@ -1,6 +1,6 @@
 What follows is the documentation that was originally in the [plugin readme](https://github.com/GoogleChromeLabs/pwa-wp#readme).
 
-### Web App Manifest ###
+## Web App Manifest ##
 As noted in a [Google guide](https://developers.google.com/web/fundamentals/web-app-manifest/):
 
 > The [web app manifest](https://developer.mozilla.org/en-US/docs/Web/Manifest) is a simple JSON file that tells the browser about your web application and how it should behave when 'installed' on the users mobile device or desktop.
@@ -52,7 +52,7 @@ There is a `web_app_manifest` filter which is passed the above array so that plu
 
 See [labeled GitHub issues](https://github.com/GoogleChromeLabs/pwa-wp/issues?q=label%3Aweb-app-manifest) and see WordPress core tracking ticket [#43328](https://core.trac.wordpress.org/ticket/43328).
 
-### Service Workers ###
+## Service Workers ##
 As noted in a [Google primer](https://developers.google.com/web/fundamentals/primers/service-workers/):
 
 > Rich offline experiences, periodic background syncs, push notifications—functionality that would normally require a native application—are coming to the web. Service workers provide the technical foundation that all these features rely on.
@@ -264,7 +264,7 @@ Here is a list of all available actions and filters added by the feature plugin.
 - `wp_default_service_workers`: Fires when the WP_Service_Worker_Scripts instance is initialized.
   - Has one argument `$scripts` WP_Service_Worker_Scripts Instance to register service worker behavior with.
 
-### HTTPS ###
+## HTTPS ##
 HTTPS is a prerequisite for progressive web apps. A service worker is only able to be installed on sites that are served as HTTPS. For this reason core's support for HTTPS needs to be further improved, continuing the great progress made over the past few years.
 
 At the moment the plugin provides an API to detection of whether a site supports HTTPS. Building on that it's intended that this can then be used to present a user with an opt-in to switch over to HTTPS, which will also then need to include support for rewriting URLs from HTTP to HTTPS. See [labeled GitHub issues](https://github.com/GoogleChromeLabs/pwa-wp/issues?q=label%3Ahttps) and see WordPress core tracking ticket [#28521](https://core.trac.wordpress.org/ticket/28521).
