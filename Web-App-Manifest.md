@@ -1,0 +1,52 @@
+# Web App Manifest
+
+As noted in a [Google guide](https://developers.google.com/web/fundamentals/web-app-manifest/):
+
+> The [web app manifest](https://developer.mozilla.org/en-US/docs/Web/Manifest) is a simple JSON file that tells the browser about your web application and how it should behave when 'installed' on the users mobile device or desktop.
+
+The plugin exposes the web app manifest via the REST API at `/wp-json/wp/v2/web-app-manifest`. A response looks like:
+
+```json
+{
+    "name": "WordPress Develop",
+    "short_name": "WordPress",
+    "description": "Just another WordPress site",
+    "lang": "en-US",
+    "dir": "ltr",
+    "start_url": "https://example.com",
+    "theme_color": "#ffffff",
+    "background_color": "#ffffff",
+    "display": "minimal-ui",
+    "icons": [
+        {
+            "sizes": "192x192",
+            "src": "https://example.com/wp-content/uploads/2018/05/example-192x192.png",
+            "type": "image/png"
+        },
+        {
+            "sizes": "512x512",
+            "src": "https://example.com/wp-content/uploads/2018/05/example.png",
+            "type": "image/png"
+        }
+    ]
+}
+```
+
+A `rel=manifest` link to this endpoint is added at `wp_head`.
+
+The manifest is populated with default values including:
+
+* `name`: the site title from `get_option('blogname')`
+* `short_name`: truncated site title
+* `description`: the site tagline from `get_option('blogdescription')`
+* `lang`: the site language from `get_bloginfo( 'language' )`
+* `dir`: the site language direction from `is_rtl()`
+* `start_url`: the home URL from `get_home_url()`
+* `theme_color`: a theme's custom background via `get_background_color()`
+* `background_color`: also populated with theme's custom background
+* `display`: `minimal-ui` is used as the default.
+* `icons`: the site icon via `get_site_icon_url()`
+
+There is a `web_app_manifest` filter which is passed the above array so that plugins and themes can customize the manifest.
+
+See [labeled GitHub issues](https://github.com/GoogleChromeLabs/pwa-wp/issues?q=label%3Aweb-app-manifest) and see WordPress core tracking ticket [#43328](https://core.trac.wordpress.org/ticket/43328).
