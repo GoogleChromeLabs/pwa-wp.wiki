@@ -62,14 +62,12 @@ The plugin bundles several experimental integrations that are kept separate from
 All these integrations are hidden behind a feature flag. To enable them, you can add `service_worker` theme support:
 
 ```php
-<?php
 add_theme_support( 'service_worker', true );
 ```
 
 Alternatively, you can selectively enable specific integrations by providing an array when adding theme support:
 
 ```php
-<?php
 add_theme_support(
 	'service_worker',
 	array(
