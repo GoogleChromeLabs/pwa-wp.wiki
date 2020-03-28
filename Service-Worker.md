@@ -56,29 +56,6 @@ add_action( 'wp_admin_service_worker', 'register_baz_service_worker_script' );
 
 See [labeled GitHub issues](https://github.com/GoogleChromeLabs/pwa-wp/issues?q=label%3Aservice-workers) and see WordPress core tracking ticket [#36995](https://core.trac.wordpress.org/ticket/36995).
 
-## Integrations ##
-The plugin bundles several experimental integrations that are kept separate from the service worker core code. These integrations act as examples and proof-of-concept to achieve certain goals. While all of them are generally applicable and recommended to truly benefit from service workers, they are not crucial for the core API.
-
-All these integrations are hidden behind a feature flag. To enable them, you can add `service_worker` theme support:
-
-```php
-add_theme_support( 'service_worker', true );
-```
-
-Alternatively, you can selectively enable specific integrations by providing an array when adding theme support:
-
-```php
-add_theme_support(
-	'service_worker',
-	array(
-		'wp-site-icon'         => false,
-		'wp-custom-logo'       => true,
-		'wp-custom-background' => true,
-		'wp-fonts'             => true,
-	)
-);
-```
-
 ## Caching ##
 Service Workers in the feature plugin are using [Workbox](https://developers.google.com/web/tools/workbox/) to power a higher-level PHP abstraction for themes and plugins to indicate the routes and the caching strategies in a declarative way. Since only one handler can be used per one route then conflicts are also detected and reported in console when using debug mode.
 
@@ -178,7 +155,7 @@ In case of submitting a comment and being offline (failing to fetch) the request
 ## Available actions and filters ##
 Here is a list of all available actions and filters added by the feature plugin.
 
-**Filters:**
+### Filters ###
 - `wp_service_worker_skip_waiting`: Filters whether the service worker should update automatically when a new version is available.
   - Has one boolean argument which defaults to `true`.
 - `wp_service_worker_clients_claim`: Filters whether the service worker should use `clientsClaim()` after `skipWaiting()`.
@@ -199,10 +176,54 @@ Here is a list of all available actions and filters added by the feature plugin.
     - `$default` The message to display on the default offline template;
     - `$comment` The message to display on the offline template in case of commenting;
 
-**Actions:**
+### Actions ###
 - `wp_front_service_worker`: Fires before serving the frontend service worker, when its scripts should be registered, caching routes established, and assets precached.
   - Has one argument `$scripts` WP_Service_Worker_Scripts Instance to register service worker behavior with.
 - `wp_admin_service_worker`: Fires before serving the wp-admin service worker, when its scripts should be registered, caching routes established, and assets precached.
   - Has one argument `$scripts` WP_Service_Worker_Scripts Instance to register service worker behavior with.
 - `wp_default_service_workers`: Fires when the WP_Service_Worker_Scripts instance is initialized.
   - Has one argument `$scripts` WP_Service_Worker_Scripts Instance to register service worker behavior with.
+
+## Integrations ##
+
+The plugin bundles several experimental integrations that are kept separate from the service worker core code. These integrations act as examples and proof-of-concept to achieve certain goals. While all of them are generally applicable and recommended to truly benefit from service workers, they are not crucial for the core API.
+
+All these integrations are hidden behind a feature flag. To enable them, you can add `service_worker` theme support:
+
+```php
+add_theme_support( 'service_worker', true );
+```
+
+Alternatively, you can selectively enable specific integrations by providing an array when adding theme support:
+
+```php
+add_theme_support(
+	'service_worker',
+	array(
+		'wp-site-icon'         => false,
+		'wp-custom-logo'       => true,
+		'wp-custom-background' => true,
+		'wp-fonts'             => true,
+	)
+);
+```
+
+Most of the integrations involve precaching assets when the service worker is first installed. This ensures that all of the assets will be available when the user goes offline, but it has a couple downsides:
+
+1. Many more resources may be downloaded and cached than are actually needed. For example, the `wp-custom-logo` integration will precache all image sizes that are included in the `srcset` for the Custom Logo. When on a mobile device, this may mean downloading a large logo image size that is never used.
+2. Precached resources are served with a cache-first strategy. When the service worker is installed, each precached resource gets a corresponding revision. When a resource is changed, this necessitates a service worker update to download the new resource before it will be served. This will mean that the user may have to reload the page (after first closing other windows for that site) to see this update. This is particularly annoying during development, but it also makes 
+
+For these reasons, precaching resources should be done very sparingly. (The only two resources which are always precached are the offline page and the error page.) Instead, runtime caching should be used with a network-first caching strategy so that the latest version of a resource will be used whenever it is changed and then fallback to a previously-cached resource.
+
+⚠️ _The following integrations are experimental and not necessarily recommended and they may be deprecated/removed!_
+
+The available integrations are as follows:
+
+ * `wp-site-icon`: Add the various site icon sizes to the precache.
+ * `wp-custom-logo`: Add the full size custom logo image(s) to the precache. 
+ * `wp-custom-header`: Add the theme's custom header image(s) to the precache.
+ * `wp-custom-background`: Add the theme's custom background image to the precache.
+ * `wp-scripts`: Add scripts with the `precache` data flag set to the precache. Also included is the emoji script. The `precache` flag is added like so: `wp_script_add_data( $handle, 'precache', true )`.
+ * `wp-styles`: Add styles with the `precache` data flag set to the precache. The `precache` flag is added like so: `wp_style_add_data( $handle, 'precache', true )`.
+ * `wp-fonts`: Add assets used by Google Fonts to the runtime cache.
+ * `wp-admin-assets`: Add all scripts, styles, and fonts used in the admin to the precache. This only applies to the service worker used in the admin.
