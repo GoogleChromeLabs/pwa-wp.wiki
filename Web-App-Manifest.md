@@ -45,6 +45,13 @@ The manifest is populated with default values including:
 * `display`: `minimal-ui` is used as the default.
 * `icons`: the site icon via `get_site_icon_url()`
 
-There is a `web_app_manifest` filter which is passed the above array so that plugins and themes can customize the manifest.
+There is a `web_app_manifest` filter which is passed the above array so that plugins and themes can customize the manifest. For example, if your site title is longer than 12 characters, you can supply a short name via a filter in PHP (see issue for [adding a UI](https://github.com/GoogleChromeLabs/pwa-wp/issues/210) for this):
+
+```php
+add_filter( 'web_app_manifest', function( $manifest ) {
+    $manifest['short_name'] = 'Shortness';
+    return $manifest;
+} );
+```
 
 See [labeled GitHub issues](https://github.com/GoogleChromeLabs/pwa-wp/issues?q=label%3Aweb-app-manifest) and see WordPress core tracking ticket [#43328](https://core.trac.wordpress.org/ticket/43328).
