@@ -63,7 +63,8 @@ The API abstraction allows registering routes for caching and urls for precachin
 1. `wp_register_service_worker_caching_route()`: accepts the following two parameters:
 * `$route`: Route regular expression, without delimiters.
 * `$args`: An array of additional route arguments as `$key => $value` pairs:
-  * `$strategy`: Required. Strategy, can be `WP_Service_Worker_Caching_Routes::STRATEGY_STALE_WHILE_REVALIDATE`, `WP_Service_Worker_Caching_Routes::STRATEGY_CACHE_FIRST`, `WP_Service_Worker_Caching_Routes::STRATEGY_NETWORK_FIRST`, `WP_Service_Worker_Caching_Routes::STRATEGY_CACHE_ONLY`, `WP_Service_Worker_Caching_Routes::STRATEGY_NETWORK_ONLY`.
+  * `$strategy`: Required. Strategy, can be `WP_Service_Worker_Caching_Routes::STRATEGY_NETWORK_FIRST`, `WP_Service_Worker_Caching_Routes::STRATEGY_CACHE_FIRST`, `WP_Service_Worker_Caching_Routes::STRATEGY_STALE_WHILE_REVALIDATE`, `WP_Service_Worker_Caching_Routes::STRATEGY_CACHE_ONLY`, `WP_Service_Worker_Caching_Routes::STRATEGY_NETWORK_ONLY`. 
+  * ℹ️ Typically navigation requests and theme/plugin assets should use the network-first strategy; uploaded files may use the cache-first strategy. It is not currently recommended to use the stale-while-revalidate strategy for navigation requests because there is no mechanism in place yet to inform the user that an update is available (see [#217](https://github.com/GoogleChromeLabs/pwa-wp/issues/217)).
   * `$cache_name`: Name to use for the cache.
   * `$plugins`: Array of plugins with configuration. The key of each plugin in the array must match the plugin's name. See https://developers.google.com/web/tools/workbox/guides/using-plugins#workbox_plugins.
 
@@ -107,7 +108,7 @@ If you would like to opt-in to a caching strategy for navigation requests, you c
 
 ```php
 add_filter( 'wp_service_worker_navigation_caching_strategy', function() {
-	return WP_Service_Worker_Caching_Routes::STRATEGY_STALE_WHILE_REVALIDATE;
+	return WP_Service_Worker_Caching_Routes::STRATEGY_NETWORK_FIRST;
 } );
 
 add_filter( 'wp_service_worker_navigation_caching_strategy_args', function( $args ) {
@@ -117,11 +118,37 @@ add_filter( 'wp_service_worker_navigation_caching_strategy_args', function( $arg
 } );
 ```
 
-👉 If you previously added a `wp_service_worker_navigation_preload` filter to disable navigation preload,
+Please note that if you are using the stale-while-revalidate strategy, it is important that you set the cache entries to expire the same time as the logged-in user nonce. For example:
+
+```php
+add_filter(
+	'wp_service_worker_navigation_caching_strategy',
+	function() {
+		return WP_Service_Worker_Caching_Routes::STRATEGY_STALE_WHILE_REVALIDATE;
+	}
+);
+add_filter(
+	'wp_service_worker_navigation_caching_strategy_args',
+	function( $args ) {
+		$args['cacheName']                           = 'pages';
+		$args['plugins']['expiration']['maxEntries'] = 20;
+
+		/** This filter is documented in wp-includes/pluggable.php */
+		$max_age_seconds = apply_filters( 'nonce_life', DAY_IN_SECONDS );
+		$args['plugins']['expiration']['maxAgeSeconds'] = $max_age_seconds;
+
+		return $args;
+	}
+);
+```
+
+As noted above, the stale-while-revalidate strategy is not currently recommended.
+
+(If you previously added a `wp_service_worker_navigation_preload` filter to disable navigation preload,
 you should probably remove it. This was originally needed to work around an issue with ensuring the offline
 page would work when using a navigation caching strategy, but it is no longer needed and it should be removed
 [improved performance](https://developers.google.com/web/updates/2017/02/navigation-preload). Disabling navigation
-preload is only relevant when you are developing an app shell.
+preload is only relevant when you are developing an app shell.)
 
 ## Offline / 500 error handling ##
 The feature plugins offers improved offline experience by displaying a custom template when user is offline instead of the default message in browser. Same goes for 500 errors -- a template is displayed together with error details.
