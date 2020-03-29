@@ -17,6 +17,7 @@ You may then just activate the plugin in the admin or via [WP-CLI](https://wp-cl
 
 Your WordPress install must be configured to serve responses over HTTPS. Without this, your browser will refuse to install the service worker. The exception here is if your WordPress install is located at `localhost`, in which case HTTPS is not required. But in general, WordPress development environments are often located at domains `example.test` or `example.local`, and for them:
 
+* On Lando, see [SSL/TLS](https://docs.lando.dev/config/security.html#trusting-the-ca).
 * On VVV, see [Setting Up HTTPS](https://varyingvagrantvagrants.org/docs/en-US/references/https/).
 * On [Local by Flywheel](https://local.getflywheel.com/), installation of SSL certificates is supported in the UI.
 * On [Chassis](http://docs.chassis.io/), see [Add and configure OpenSSL](https://github.com/Chassis/Chassis/issues/20).
