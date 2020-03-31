@@ -57,18 +57,16 @@ When you push a commit to your PR, Travis CI will run the PHPUnit tests and snif
 Contributors who want to make a new release, follow these steps:
 
 1. Do `npm run build` and install the `pwa.zip` onto a normal WordPress install running a stable release build; do smoke test to ensure it works.
-2. Bump plugin versions in `pwa.php` (×2: the metadata block in the header and also the `PWA_VERSION` constant), and the `Stable tag` in `readme.txt`.
-3. Add changelog entry to readme.
-4. Draft blog post about the new release, presumably on Make/Core.
-5. [Draft new release](https://github.com/GoogleChromeLabs/pwa-wp/releases/new) on GitHub targeting the release branch, with the new plugin version as the tag and release title. Attaching the `pwa.zip` build to the release. Include link to changelog in release tag.
-6. Run `npm run deploy` to to commit the plugin to WordPress.org.
-7. Confirm the release is available on WordPress.org; try installing it on a WordPress install and confirm it works.
-8. Publish GitHub release.
-9. Create built release tag: `git fetch --tags && git checkout $(git tag | tail -n1) && ./bin/tag-built.sh` (then add link from release)
-10. Merge release tag into `master`.
-11. Publish release blog post, including link to GitHub release.
-12. Close the GitHub milestone and project.
-13. Make announcements.
+1. Bump plugin versions in `pwa.php` (×2: the metadata block in the header and also the `PWA_VERSION` constant), and the `Stable tag` in `readme.txt`.
+1. (Optional) Draft blog post about the new release, presumably on Make/Core.
+1. [Draft new release](https://github.com/GoogleChromeLabs/pwa-wp/releases/new) on GitHub targeting the release branch, with the new plugin version as the tag and release title. Attaching the `pwa.zip` build to the release. Include link to changelog in release description.
+1. Publish GitHub release.
+1. Run `npm run deploy` to to commit the plugin to WordPress.org.
+1. Confirm the release is available on WordPress.org; try installing it on a WordPress install and confirm it works.
+1. (Optional) Publish release blog post, including link to GitHub release.
+1. Close the GitHub milestone.
+1. Bump versions in `pwa.php` on `master` branch to next `…-alpha`.
+1. Make announcements.
 
 ## Contributor License Agreement
 
