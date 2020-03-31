@@ -57,7 +57,7 @@ When you push a commit to your PR, Travis CI will run the PHPUnit tests and snif
 Contributors who want to make a new release, follow these steps:
 
 1. Do `npm run build` and install the `pwa.zip` onto a normal WordPress install running a stable release build; do smoke test to ensure it works.
-1. Bump plugin versions in `pwa.php` (×2: the metadata block in the header and also the `PWA_VERSION` constant), and the `Stable tag` in `readme.txt`.
+1. Bump plugin versions in `pwa.php` (×2: the metadata block in the header and also the `PWA_VERSION` constant), and the `Stable tag` in `readme.txt`. Verify via `npx grunt shell:verify_matching_versions`.
 1. (Optional) Draft blog post about the new release, presumably on Make/Core.
 1. [Draft new release](https://github.com/GoogleChromeLabs/pwa-wp/releases/new) on GitHub targeting the release branch, with the new plugin version as the tag and release title. Attaching the `pwa.zip` build to the release. Include link to changelog in release description.
 1. Publish GitHub release.
@@ -65,7 +65,8 @@ Contributors who want to make a new release, follow these steps:
 1. Confirm the release is available on WordPress.org; try installing it on a WordPress install and confirm it works.
 1. (Optional) Publish release blog post, including link to GitHub release.
 1. Close the GitHub milestone.
-1. Bump versions in `pwa.php` on `master` branch to next `…-alpha`.
+1. For major releases, create a release branch (`x.y`).
+1. Bump versions in `pwa.php` on `master` branch to next `…-alpha`; do the same in the release branch.
 1. Make announcements.
 
 ## Contributor License Agreement
