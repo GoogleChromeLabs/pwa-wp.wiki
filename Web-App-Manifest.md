@@ -32,6 +32,8 @@ The plugin exposes the web app manifest via the REST API at `/wp-json/wp/v2/web-
 
 A `rel=manifest` link to this endpoint is added at `wp_head`.
 
+## Properties
+
 The manifest is populated with default values including:
 
 * `name`: the site title from `get_option('blogname')`
