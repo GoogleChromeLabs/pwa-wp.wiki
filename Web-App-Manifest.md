@@ -54,4 +54,13 @@ add_filter( 'web_app_manifest', function( $manifest ) {
 } );
 ```
 
+If your theme theme does not have a background color setting to derive the `theme_color` from, you can also specify it yourself also via a filter:
+
+```php
+add_filter( 'web_app_manifest', function( $manifest ) {
+    $manifest['theme_color'] = '#0073AA';
+    return $manifest;
+} );
+```
+
 See [labeled GitHub issues](https://github.com/GoogleChromeLabs/pwa-wp/issues?q=label%3Aweb-app-manifest) and see WordPress core tracking ticket [#43328](https://core.trac.wordpress.org/ticket/43328).
