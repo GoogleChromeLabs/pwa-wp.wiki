@@ -2,7 +2,7 @@
 
 ## Where are the plugin settings?
 
-The only settings exposed are the HTTPS toggle on the general options screen. Otherwise, the plugin re-uses core settings. It uses your site icon as the icon in the web app manifest, and it uses your site title as the name. I am getting the install prompt in the URL bar when visiting your site.
+The only settings exposed are the HTTPS toggle on the general options screen. Otherwise, the plugin re-uses core settings. It uses your site icon as the icon in the web app manifest, and it uses your site title as the name.
 
 ## What is the plugin for?
 
