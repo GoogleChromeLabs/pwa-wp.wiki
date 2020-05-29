@@ -6,7 +6,7 @@ The only settings exposed are the HTTPS toggle on the general options screen. Ot
 
 ## What is the plugin for?
 
-The PWA plugin is primarily a set of APIs which are being iterated on to propose for integration into WordPress core. Themes and plugins can then integrate with the APIs to tailor the PWA experience for a given site. We’re still looking at what makes sense to include in a default set of functionality, but one such extension plugin you should check out is this “[Basic Site Caching](https://gist.github.com/westonruter/1a63d052beb579842461f6ad837715fb)” extension for the PWA plugin. It enables a network-first caching strategy for your site and ensures that the assets and uploaded files will be available offline as well.
+The PWA plugin is primarily a set of APIs which are being iterated on to propose for integration into WordPress core. Themes and plugins can then integrate with the APIs to tailor the PWA experience for a given site. We’re still looking at what makes sense to include in a default set of functionality, but one such extension plugin you should check out is this “[Basic Site Caching](https://gist.github.com/westonruter/1a63d052beb579842461f6ad837715fb)” extension for the PWA plugin. It enables a network-first caching strategy for your site and ensures that the assets and uploaded files will be available offline as well. (Update: See [pwa-wp#265](https://github.com/GoogleChromeLabs/pwa-wp/issues/265) for the proposal to make this part of the plugin by default.)
 
 ## Why am I getting a Lighthouse PWA audit warning about a missing `short_name`?
 
