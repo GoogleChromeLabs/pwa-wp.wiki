@@ -66,7 +66,7 @@ Contributors who want to make a new release, follow these steps:
 1. (Optional) Publish release blog post, including link to GitHub release.
 1. Close the GitHub milestone.
 1. For major releases, create a release branch (`x.y`).
-1. Bump versions in `pwa.php` on `master` branch to next `…-alpha`; do the same in the release branch.
+1. Bump versions in `pwa.php` on `develop` branch to next `…-alpha`; do the same in the release branch.
 1. Make announcements.
 
 ## Contributor License Agreement
