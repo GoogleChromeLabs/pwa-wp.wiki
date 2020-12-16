@@ -28,7 +28,7 @@ For a full list of issues and pull requests, see the [0.6 milestone](https://git
 
 * Allow HTTPS detection and UI to be disabled. https://github.com/GoogleChromeLabs/pwa-wp/pull/308
 
-### Tech Debt
+### Misc
 
 * Mark all classes as `final`. https://github.com/GoogleChromeLabs/pwa-wp/issues/340, https://github.com/GoogleChromeLabs/pwa-wp/pull/360
 * Eliminate Travis in favor of GitHub Actions for linting and testing. https://github.com/GoogleChromeLabs/pwa-wp/issues/197, https://github.com/GoogleChromeLabs/pwa-wp/pull/354
