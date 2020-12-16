@@ -36,15 +36,7 @@ For a full list of issues and pull requests, see the [0.6 milestone](https://git
 
 ## Props
 
-https://github.com/vdwijngaert
-https://github.com/emaildano
-https://github.com/felixarntz
-https://github.com/swissspidy
-https://github.com/hideokamoto
-https://github.com/westonruter
-https://github.com/ethitter
-https://github.com/KZeni
-https://github.com/avargaz
+[Alberto Medina](https://github.com/amedina) (amedina), [Alejandro Vargas](https://github.com/avargaz) (avargaz), [Daniel Olson](https://github.com/emaildano) (emaildano), [Derek Herman](https://github.com/derekherman) (derekherman), [Erick Hitter](https://github.com/ethitter) (ethitter), [Felix Arntz](https://github.com/felixarntz) (felixarntz), [Gary Jones](https://github.com/GaryJones) (GaryJones), [Hidetaka Okamoto](https://github.com/hideokamoto) (hideokamoto), [Ian Dunn](https://github.com/iandunn) (iandunn), [Jono Alderson](https://github.com/jono-alderson) (jono-alderson), [Koen Van den Wijngaert](https://github.com/vdwijngaert) (vdwijngaert), [Kurt Zenisek](https://github.com/KZeni) (KZeni), [Pascal Birchler](https://github.com/swissspidy) (swissspidy), [Piotr Delawski](https://github.com/delawski) (delawski), [Weston Ruter](https://github.com/westonruter) (westonruter)
 
 ## Installation
 
