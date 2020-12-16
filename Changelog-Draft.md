@@ -6,7 +6,9 @@ For a full list of issues and pull requests, see the [0.6 milestone](https://git
 
 ### Service Worker
 
+* Add default caching strategies for navigations and assets from core, themes, and plugins. https://github.com/GoogleChromeLabs/pwa-wp/pull/338, https://github.com/GoogleChromeLabs/pwa-wp/issues/265, https://github.com/GoogleChromeLabs/pwa-wp/issues/176, https://github.com/GoogleChromeLabs/pwa-wp/issues/264
 * Provide means of opting-in to offline browsing via a new Offline browsing toggle on the Reading Settings screen. https://github.com/GoogleChromeLabs/pwa-wp/issues/344, https://github.com/GoogleChromeLabs/pwa-wp/pull/365
+* Use pretty permalink for frontend service worker, using `/wp.serviceworker` instead of `/?wp_service_worker=1`. https://github.com/GoogleChromeLabs/pwa-wp/issues/287, https://github.com/GoogleChromeLabs/pwa-wp/pull/289
 * Eliminate use of `wp_service_worker_json_encode()`. https://github.com/GoogleChromeLabs/pwa-wp/issues/341, https://github.com/GoogleChromeLabs/pwa-wp/pull/359
 * Update the way a navigation route is registered (for single page apps). https://github.com/GoogleChromeLabs/pwa-wp/issues/319, https://github.com/GoogleChromeLabs/pwa-wp/pull/320
 * Add `X-Robots-Tag` to service worker response for good measure. https://github.com/GoogleChromeLabs/pwa-wp/issues/300, https://github.com/GoogleChromeLabs/pwa-wp/pull/330
@@ -19,10 +21,16 @@ For a full list of issues and pull requests, see the [0.6 milestone](https://git
 ### Tech Debt
 
 * Mark all classes as `final`. https://github.com/GoogleChromeLabs/pwa-wp/issues/340, https://github.com/GoogleChromeLabs/pwa-wp/pull/360
+* Eliminate Travis in favor of GitHub Actions for linting and testing. https://github.com/GoogleChromeLabs/pwa-wp/issues/197, https://github.com/GoogleChromeLabs/pwa-wp/pull/354
 
 ## Props
 
 https://github.com/vdwijngaert
+https://github.com/emaildano
+https://github.com/felixarntz
+https://github.com/swissspidy
+https://github.com/hideokamoto
+https://github.com/westonruter
 
 ## Installation
 
