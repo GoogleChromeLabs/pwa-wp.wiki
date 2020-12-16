@@ -6,7 +6,7 @@ For a full list of issues and pull requests, see the [0.6 milestone](https://git
 
 ### Service Worker
 
-* ✨ Add default caching strategies for navigations and assets from core, themes, and plugins. https://github.com/GoogleChromeLabs/pwa-wp/pull/338, https://github.com/GoogleChromeLabs/pwa-wp/issues/265, https://github.com/GoogleChromeLabs/pwa-wp/issues/176, https://github.com/GoogleChromeLabs/pwa-wp/issues/264
+* ✨ Add default caching strategies for navigations and assets from core, themes, plugins, and uploaded images. This, along with the UI to opt-in for offline browsing (below), eliminates the need for having a separate helper plugin to make a site available offline. https://github.com/GoogleChromeLabs/pwa-wp/pull/338, https://github.com/GoogleChromeLabs/pwa-wp/issues/265, https://github.com/GoogleChromeLabs/pwa-wp/issues/176, https://github.com/GoogleChromeLabs/pwa-wp/issues/264
 * ✨ Provide means of opting-in to **offline browsing** via a new toggle on the Reading Settings screen. https://github.com/GoogleChromeLabs/pwa-wp/issues/344, https://github.com/GoogleChromeLabs/pwa-wp/pull/365
 * ✨ Add `offline.php` template for the Twenty Twenty-One theme. https://github.com/GoogleChromeLabs/pwa-wp/pull/361
 * Use pretty permalink for frontend service worker, using `/wp.serviceworker` instead of `/?wp_service_worker=1`. https://github.com/GoogleChromeLabs/pwa-wp/issues/287, https://github.com/GoogleChromeLabs/pwa-wp/pull/289
