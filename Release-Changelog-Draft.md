@@ -40,6 +40,6 @@ For a full list of issues and pull requests, see the [0.6 milestone](https://git
 
 ## Installation
 
-Now available to [install via WordPress.org](https://wordpress.org/plugins/pwa/).
+<!--Now available to [install via WordPress.org](https://wordpress.org/plugins/pwa/).-->
 
-You can also install the `pwa.zip` build linked below by [uploading it in the WordPress admin](https://wordpress.org/support/article/plugins-add-new-screen/#upload-plugins).
+You can install the `pwa.zip` build linked below by [uploading it in the WordPress admin](https://wordpress.org/support/article/plugins-add-new-screen/#upload-plugins).
