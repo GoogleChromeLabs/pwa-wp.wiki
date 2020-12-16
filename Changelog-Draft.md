@@ -8,14 +8,21 @@ For a full list of issues and pull requests, see the [0.6 milestone](https://git
 
 * Provide means of opting-in to offline browsing via a new Offline browsing toggle on the Reading Settings screen. https://github.com/GoogleChromeLabs/pwa-wp/issues/344, https://github.com/GoogleChromeLabs/pwa-wp/pull/365
 * Eliminate use of `wp_service_worker_json_encode()`. https://github.com/GoogleChromeLabs/pwa-wp/issues/341, https://github.com/GoogleChromeLabs/pwa-wp/pull/359
+* Update the way a navigation route is registered (for single page apps). https://github.com/GoogleChromeLabs/pwa-wp/issues/319, https://github.com/GoogleChromeLabs/pwa-wp/pull/320
+* Add `X-Robots-Tag` to service worker response for good measure. https://github.com/GoogleChromeLabs/pwa-wp/issues/300, https://github.com/GoogleChromeLabs/pwa-wp/pull/330
+* Guard against scripts and styles being erroneously printed in service worker at the `wp_enqueue_scripts` action. https://github.com/GoogleChromeLabs/pwa-wp/issues/293, https://github.com/GoogleChromeLabs/pwa-wp/pull/336
 
 ### Web App Manifest
 
-* 
+* Serve web app manifest as `application/manifest+json`. https://github.com/GoogleChromeLabs/pwa-wp/issues/306, https://github.com/GoogleChromeLabs/pwa-wp/pull/349
 
 ### Tech Debt
 
 * Mark all classes as `final`. https://github.com/GoogleChromeLabs/pwa-wp/issues/340, https://github.com/GoogleChromeLabs/pwa-wp/pull/360
+
+## Props
+
+https://github.com/vdwijngaert
 
 ## Installation
 
