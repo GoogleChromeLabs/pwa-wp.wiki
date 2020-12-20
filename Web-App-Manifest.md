@@ -67,4 +67,40 @@ add_filter( 'web_app_manifest', function( $manifest ) {
 } );
 ```
 
+If you want to supply an `icon` that is different than the Site Icon and/or supply a maskable version (pending [#304](https://github.com/GoogleChromeLabs/pwa-wp/issues/304)):
+
+```php
+add_filter( 'web_app_manifest', function ( $manifest ) {
+	$manifest['icons'] = array(
+		array(
+			'src'     => home_url( '/icon-192x192.png' ),
+			'sizes'   => '192x192',
+			'type'    => 'image/png',
+			'purpose' => 'any',
+		),
+		array(
+			'src'     => home_url( '/icon-maskable-192x192.png' ),
+			'sizes'   => '192x192',
+			'type'    => 'image/png',
+			'purpose' => 'maskable',
+		),
+		array(
+			'src'     => home_url( '/icon-512x512.png' ),
+			'sizes'   => '512x512',
+			'type'    => 'image/png',
+			'purpose' => 'any',
+		),
+		array(
+			'src'     => home_url( '/icon-maskable-512x512.png' ),
+			'sizes'   => '512x512',
+			'type'    => 'image/png',
+			'purpose' => 'maskable',
+		),
+	);
+	return $manifest;
+} );
+```
+
+----
+
 See [labeled GitHub issues](https://github.com/GoogleChromeLabs/pwa-wp/issues?q=label%3Aweb-app-manifest) and see WordPress core tracking ticket [#43328](https://core.trac.wordpress.org/ticket/43328).
