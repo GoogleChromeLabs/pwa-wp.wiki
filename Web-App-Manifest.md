@@ -49,7 +49,11 @@ The manifest is populated with default values including:
 
 ## Filtering
 
-There is a `web_app_manifest` filter which is passed the above array so that plugins and themes can customize the manifest. For example, if your site title is longer than 12 characters, you can supply a short name via a filter in PHP (see issue for [adding a UI](https://github.com/GoogleChromeLabs/pwa-wp/issues/210) for this, and see also the [mini plugin](https://gist.github.com/westonruter/dec7d190060732e29a09751ab99cc549) that implements this):
+There is a `web_app_manifest` filter which is passed the above array so that plugins and themes can customize the manifest. 
+
+### Short Name
+
+If your site title is longer than 12 characters, you can supply a short name via a filter in PHP (see issue for [adding a UI](https://github.com/GoogleChromeLabs/pwa-wp/issues/210) for this, and see also the [mini plugin](https://gist.github.com/westonruter/dec7d190060732e29a09751ab99cc549) that implements this):
 
 ```php
 add_filter( 'web_app_manifest', function( $manifest ) {
@@ -57,6 +61,8 @@ add_filter( 'web_app_manifest', function( $manifest ) {
     return $manifest;
 } );
 ```
+
+### Theme Color
 
 If your theme theme does not have a background color setting to derive the `theme_color` from, you can also specify it yourself also via a filter:
 
@@ -66,6 +72,8 @@ add_filter( 'web_app_manifest', function( $manifest ) {
     return $manifest;
 } );
 ```
+
+### Icon
 
 If you want to supply an `icon` that is different than the Site Icon and/or supply a maskable version (pending [#304](https://github.com/GoogleChromeLabs/pwa-wp/issues/304)):
 
@@ -98,6 +106,17 @@ add_filter( 'web_app_manifest', function ( $manifest ) {
 		),
 	);
 	return $manifest;
+} );
+```
+
+### Display
+
+By default a `minimal-ui` is used for the [`display`](https://developer.mozilla.org/en-US/docs/Web/Manifest/display#values). This can be filtered to be `fullscreen`, `standalone`, or `browser` as follows:
+
+```php
+add_filter( 'web_app_manifest', function( $manifest ) {
+    $manifest['display'] = 'fullscreen';
+    return $manifest;
 } );
 ```
 
