@@ -62,6 +62,7 @@ Contributors who want to make a new release, follow these steps:
 1. [Draft new release](https://github.com/GoogleChromeLabs/pwa-wp/releases/new) on GitHub targeting the release branch, with the new plugin version as the tag and release title. Attaching the `pwa.zip` build to the release. Include link to changelog in release description.
 1. Publish GitHub release.
 1. Run `npm run deploy` to to commit the plugin to WordPress.org.
+1. Open pending release verification email. Review changes in SVN.
 1. Confirm the release is available on WordPress.org; try installing it on a WordPress install and confirm it works.
 1. (Optional) Publish release blog post, including link to GitHub release.
 1. Close the GitHub milestone.
