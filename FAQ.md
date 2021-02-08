@@ -2,7 +2,9 @@
 
 ## Where are the plugin settings?
 
-The only settings exposed are the HTTPS toggle on the general options screen. Otherwise, the plugin re-uses core settings. It uses your site icon as the icon in the web app manifest, and it uses your site title as the name. You can enable **offline browsing** in the Reading settings of the WordPress admin.
+The plugin re-uses core settings. It uses your site icon as the icon in the web app manifest, and it uses your site title as the name. You can enable **offline browsing** in the Reading settings of the WordPress admin.
+
+Another setting exposed is the HTTPS toggle on the general options screen, but this will be obsolete in WordPress 5.7 since that functionality will be part of core.
 
 ## What is the plugin for?
 
