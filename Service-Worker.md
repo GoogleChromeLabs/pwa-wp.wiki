@@ -60,13 +60,116 @@ See [labeled GitHub issues](https://github.com/GoogleChromeLabs/pwa-wp/issues?q=
 
 ### Offline Browsing ###
 
-In versions prior to 0.6, no caching strategies were added by default. The only service worker behavior was to serve an offline template when the client's connection is down or the site is down, and also to serve an error page when the server returns with 500 Internal Server Error. As of 0.6, there is a new “Offline browsing” toggle on the Reading Settings screen in the admin. It is disabled by default, but when enabled a [network-first](https://web.dev/offline-cookbook/#network-falling-back-to-cache) caching strategy is registered for navigations so that the offline page won't be shown when accessing previously-accessed pages. The network-first strategy is also used for assets from themes, plugins, and WordPress core. In addition, uploaded images get served with a [stale-while-revalidate](https://web.dev/offline-cookbook/#stale-while-revalidate) strategy. For all the details on these changes, see the [pull request](https://github.com/GoogleChromeLabs/pwa-wp/pull/338).
+In versions prior to 0.6, no caching strategies were added by default. The only service worker behavior was to serve an offline template when the client's connection is down or the site is down, and also to serve an error page when the server returns with 500 Internal Server Error. As of 0.6, there is a new “Offline browsing” toggle on the Reading Settings screen in the admin. It is disabled by default, but when enabled a [network-first](https://web.dev/offline-cookbook/#network-falling-back-to-cache) caching strategy is registered for navigations so that the offline page won't be shown when accessing previously-accessed pages. The network-first strategy is also used for assets from themes, plugins, and WordPress core. In addition, uploaded images get served with a [stale-while-revalidate](https://web.dev/offline-cookbook/#stale-while-revalidate) strategy.
 
 ![Offline browsing toggle](https://user-images.githubusercontent.com/134745/102388071-170fa180-3f86-11eb-976b-b4c230bf2eda.png)
 
-### API ###
+When offline browsing is enabled, the route caching is enabled for:
 
-Service Workers in the feature plugin are using [Workbox](https://developers.google.com/web/tools/workbox/) to power a higher-level PHP abstraction for themes and plugins to indicate the routes and the caching strategies in a declarative way. Since only one handler can be used per one route then conflicts are also detected and reported in console when using debug mode.
+* Page navigations
+* Site assets (theme, plugin, core)
+* Uploaded images
+
+#### Page Navigation Caching
+
+Previously navigation requests used [`NetworkOnly` strategy](https://developers.google.com/web/tools/workbox/modules/workbox-strategies#network_only) by default, which meant that pages accessed while navigating would not be cached at all, so they would not be available for offline browsing. Instead, the offline page would have been served instead, which is not super helpful. This PR changes the default to the [`NetworkFirst` caching strategy](https://developers.google.com/web/tools/workbox/modules/workbox-strategies#network_first_network_falling_back_to_cache) for navigation requests, which will allow for previously-visited pages to continue to be accessed while offline, which is they key benefit of PWA.
+
+The strategy is also now configured by default as follows:
+
+* `cache_name`: 'navigations'. This is the cache used for storing navigated pages. Note that the PWA plugin will automatically prefix the cache name to be specific to the WP site, especially for the sake of subdirectory installs. For example: `wp-/-navigations`.
+* `network_timeout_seconds`: 2 seconds. When accessing a page, it will first attempt to fetch the most recent version from origin. If that takes longer than 2 seconds, then the previously-cached page will be served  This hopes that already-cached page assets will result in a page taking <500ms to render, thus leading to a good LCP measurement.
+* `expiration.max_entries`: 10. The 10 most recently-visited pages are cached.
+
+The filter to customize these configurations is `wp_service_worker_navigation_caching`. Note that you can use snake_case format for the configuration options and the plugin will automatically convert it into camelCase for Workbox.js. 
+
+You can disable the caching of navigation responses by filtering to return an empty array like so: 
+
+```php
+add_filter( 'wp_service_worker_navigation_caching', '__return_empty_array' );
+```
+
+Here's an example for how to use this filter to configure the service worker to:
+
+1. Use a `StaleWhileRevalidate` strategy for serving pages.
+2. Only hold onto those pages for 1 minute.
+3. [Only cache responses](https://developers.google.com/web/tools/workbox/modules/workbox-cacheable-response) which are OK and for non-authenticated users.
+4. [Broadcast updates](https://developers.google.com/web/tools/workbox/modules/workbox-broadcast-update) when pages are updated (so you can show a notification).
+
+You can do so with the following plugin code:
+
+```php
+// First, send a stale-while-revalidate Cache-Control header with pages for users that are not authenticated.
+add_filter(
+	'wp_headers',
+	function ( $headers ) {
+		if ( ! is_user_logged_in() && ! isset( $headers['Cache-Control'] ) ) {
+			$headers['Cache-Control'] = 'max-age=1, stale-while-revalidate=59';
+		}
+		return $headers;
+	}
+);
+
+// Now, configure the service worker to cache navigations to these pages.
+add_filter(
+	'wp_service_worker_navigation_caching',
+	function ( $config ) {
+		// Use the stale-while-revalidate strategy in the service worker.
+		// Formerly specified via the wp_service_worker_navigation_caching_strategy filter.
+		$config['strategy'] = WP_Service_Worker_Caching_Routes::STRATEGY_STALE_WHILE_REVALIDATE;
+
+		// Formerly needing to have a parent 'plugins' key.
+		$config['expiration'] = [
+			// Only hold on to cached pages for 1 minute.
+			// Formerly needing to be maxAgeSeconds.
+			'max_age_seconds' => 60,
+		];
+
+		$config['cacheable_response'] = [
+			// Only cache responses that are 200 OK.
+			'statuses' => [ 200 ],
+			// Only cache responses for unauthenticated users per wp_headers filter above.
+			'headers'  => [
+				'Cache-Control' => 'max-age=1, stale-while-revalidate=59', // See <https://web.dev/stale-while-revalidate/>.
+			],
+		];
+
+		// Notify the page via postMessage when a stale page has been updated in the background.
+		$config['broadcast_update'] = [];
+
+		return $config;
+	}
+);
+```
+
+For more information on this filter and how it has evolved from previous versions of the plugin, see the relevant [pull request](https://github.com/GoogleChromeLabs/pwa-wp/pull/338).
+
+#### Site Asset Caching
+
+In addition to enabling the `NetworkFirst` caching strategy by default for navigation requests, this PR also enables the `NetworkFirst` caching strategy for theme, plugin, and core (`wp-includes`) assets. This strategy is used as opposed to `StaleWhileRevaliate` for the sake of development and since serving stale assets can leave the page in bad state. In any case, assets should already have far-future expiration in browser cache anyway. 
+
+The expiration `max_entries` for each are informed by the 75th percentile on HTTP Archive, see https://github.com/GoogleChromeLabs/pwa-wp/issues/265#issuecomment-706612536:
+
+  * For themes, maximum asset entries are capped at 34. This includes ~622KB.
+  * For plugins, maximum asset entries are capped at 44. This includes ~449KB.
+  * For core (`wp-includes`), maximum asset entries capped at 14. This includes ~178KB.
+
+Three new filters are introduced for customizing the caching strategy configuration for these three categories:
+
+* `wp_service_worker_theme_asset_caching`
+* `wp_service_worker_plugin_asset_caching`
+* `wp_service_worker_core_asset_caching`
+
+These filters are passed a configuration array that looks the same as the array passed to `wp_service_worker_navigation_caching` for navigation requests, with one addition: there is a `route` array key which includes a regular expression pattern to match the asset URL routes to be included in caching.
+
+#### Uploaded Image Caching
+
+Lastly, this PR adds a `StaleWhileRevalidate` caching strategy for uploaded images. This includes the files located in the site's `uploads` directory which have the file extensions returned by `wp_get_ext_types()['image']`. Cache expiration is currently set to 1 month, with limiting the number of cached images to 100 entries.
+
+As with configuring caching strategies for navigations, core assets, theme assets, and plugin assets, the uploaded images can be configured with the `wp_service_worker_uploaded_image_caching` filter.
+
+### Route Caching API ###
+
+In addition to the above filters which are enabled via offline browsing, you may register your own caching routes. Service Workers in the feature plugin are using [Workbox](https://developers.google.com/web/tools/workbox/) to power a higher-level PHP abstraction for themes and plugins to indicate the routes and the caching strategies in a declarative way. Since only one handler can be used per one route then conflicts are also detected and reported in console when using debug mode.
 
 The API abstraction allows registering routes for caching and urls for precaching using the following two functions:
 1. `wp_register_service_worker_caching_route()`: accepts the following two parameters:
