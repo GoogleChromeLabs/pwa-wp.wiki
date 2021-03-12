@@ -324,6 +324,14 @@ Here is a list of all available actions and filters added by the feature plugin.
 - `wp_default_service_workers`: Fires when the WP_Service_Worker_Scripts instance is initialized.
   - Has one argument `$scripts` WP_Service_Worker_Scripts Instance to register service worker behavior with.
 
+## Debugging
+
+To enable verbose Workbox.js logging in the browser console, add the following constant to your `wp-config.php`:
+
+```php
+define( 'WP_SERVICE_WORKER_DEBUG_LOG', true );
+```
+
 ## Integrations ##
 
 The plugin bundles several experimental integrations that are kept separate from the service worker core code. These integrations act as examples and proof-of-concept to achieve certain goals. While all of them are generally applicable and recommended to truly benefit from service workers, they are not crucial for the core API.
