@@ -88,6 +88,15 @@ You can disable the caching of navigation responses by filtering to return an em
 add_filter( 'wp_service_worker_navigation_caching', '__return_empty_array' );
 ```
 
+If the 2 second timeout is too small, resulting in cached pages being saved too frequently, you can increase it with code like the following:
+
+```php
+add_filter( 'wp_service_worker_navigation_caching', static function ( $config ) {
+	$config['network_timeout_seconds'] = 5;
+	return $config;
+} );
+```
+
 Here's an example for how to use this filter to configure the service worker to:
 
 1. Use a `StaleWhileRevalidate` strategy for serving pages.
