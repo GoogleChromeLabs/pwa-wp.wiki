@@ -88,7 +88,7 @@ You can disable the caching of navigation responses by filtering to return an em
 add_filter( 'wp_service_worker_navigation_caching', '__return_empty_array' );
 ```
 
-If the 2 second timeout is too small, resulting in cached pages being saved too frequently, you can increase it with code like the following:
+If the 2 second timeout is too small, resulting in cached pages being served [too frequently](https://wordpress.org/support/topic/cache-issues-14/), you can increase it with code like the following:
 
 ```php
 add_filter( 'wp_service_worker_navigation_caching', static function ( $config ) {
