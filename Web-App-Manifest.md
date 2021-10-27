@@ -75,7 +75,22 @@ add_filter( 'web_app_manifest', function( $manifest ) {
 
 ### Icon
 
-If you want to supply an `icon` that is different than the Site Icon and/or supply a maskable version (pending [#304](https://github.com/GoogleChromeLabs/pwa-wp/issues/304)):
+If you want to indicate that your selected Site Icon is [maskable](https://web.dev/maskable-icon/) (see also [#304](https://github.com/GoogleChromeLabs/pwa-wp/issues/304)):
+
+```php
+add_filter( 'web_app_manifest', function ( $manifest ) {
+	$manifest['icons'] = array_map(
+		static function ( $icon ) {
+			$icon['purpose'] = 'any maskable';
+			return $icon;
+		},
+		$manifest['icons']
+	);
+	return $manifest;
+} );
+```
+
+Or if you want to override the icon to be totally different from the Site Icon:
 
 ```php
 add_filter( 'web_app_manifest', function ( $manifest ) {
@@ -107,6 +122,12 @@ add_filter( 'web_app_manifest', function ( $manifest ) {
 	);
 	return $manifest;
 } );
+```
+
+Or if you just want to indicate that the selected Site Icon is maskable:
+
+```php
+
 ```
 
 ### Display
