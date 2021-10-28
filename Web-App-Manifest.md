@@ -124,12 +124,6 @@ add_filter( 'web_app_manifest', function ( $manifest ) {
 } );
 ```
 
-Or if you just want to indicate that the selected Site Icon is maskable:
-
-```php
-
-```
-
 ### Display
 
 By default a `minimal-ui` is used for the [`display`](https://developer.mozilla.org/en-US/docs/Web/Manifest/display#values). This can be filtered to be `fullscreen`, `standalone`, or `browser` as follows:
