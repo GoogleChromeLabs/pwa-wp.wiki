@@ -24,7 +24,15 @@ function register_foo_service_worker_script( $scripts ) {
 		'foo', // Handle.
 		array(
 			'src'  => plugin_dir_url( __FILE__ ) . 'foo.js', // Source.
-			'deps' => array( 'app-shell' ), // Dependency.
+			'deps' => array( 'app-shell' ), // Example dependency (see next registered below).
+		)
+	);
+
+	// $scripts->register() is the same as wp_register_service_worker_script().
+	$scripts->register(
+		'app-shell', // Handle.
+		array(
+			'src'  => plugin_dir_url( __FILE__ ) . 'app-shell.js', // Source.
 		)
 	);
 }
