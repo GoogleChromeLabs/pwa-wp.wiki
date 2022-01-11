@@ -22,3 +22,22 @@ add_filter( 'web_app_manifest', function( $manifest ) {
     return $manifest;
 } );
 ```
+
+## How can I have my PWA install like a standalone app?
+
+By default a site PWA is installed with the `minimal-ui` for the [`display` property](https://developer.mozilla.org/en-US/docs/Web/Manifest/display). You can change it to be `standalone` for a more native feel via:
+
+```php
+add_filter( 'web_app_manifest', function( $manifest ) {
+    $manifest['display'] = 'standalone';
+    return $manifest;
+} );
+```
+
+## Are there downsides to offline reading?
+
+Offline reading is about client-side caching. Offline reading mode will enable a “network-first caching strategy” for page visits. This means that when you click on a link, it will first try to get the latest version from the network. If this fails (or it takes longer than the default 2-second timeout), it will use the cached version if available. There is a [filter](https://github.com/GoogleChromeLabs/pwa-wp/wiki/Service-Worker#page-navigation-caching) to customize the timeout. So there's not really any downside. The only potential problem is that stale content may be served to users on slow connections, but that is probably what they would want.
+
+## Is there an install button I can add to the page?
+
+The plugin relies on the browser to prompt the user to install the PWA. It is possible to add an install button on the page, but the plugin doesn't implement that. See [How to provide your own in-app install experience](https://web.dev/customize-install/).
