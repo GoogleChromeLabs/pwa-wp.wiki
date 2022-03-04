@@ -349,7 +349,9 @@ To enable verbose Workbox.js logging in the browser console, add the following c
 define( 'WP_SERVICE_WORKER_DEBUG_LOG', true );
 ```
 
-## Integrations ##
+## Integrations (DEPRECATED) ##
+
+**As of v0.7, the integrations are [deprecated](https://github.com/GoogleChromeLabs/pwa-wp/issues/403) and using them will emit a warning in the browser console when the service worker is installed.**
 
 The plugin bundles several experimental integrations that are kept separate from the service worker core code. These integrations act as examples and proof-of-concept to achieve certain goals. While all of them are generally applicable and recommended to truly benefit from service workers, they are not crucial for the core API.
 
