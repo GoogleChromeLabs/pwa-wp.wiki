@@ -1,4 +1,4 @@
-This release includes [16 closed issues](https://github.com/GoogleChromeLabs/pwa-wp/issues?q=is%3Aissue+milestone%3A0.7+is%3Aclosed) and [25 merged pull requests](https://github.com/GoogleChromeLabs/pwa-wp/pulls?q=is%3Apr+is%3Amerged+milestone%3A0.7+-label%3Adependencies) (aside from [dependency updates](https://github.com/GoogleChromeLabs/pwa-wp/pulls?q=is%3Apr+is%3Amerged+milestone%3A0.7+label%3Adependencies) including updating Workbox to v6.5.3).
+This release includes [16 closed issues](https://github.com/GoogleChromeLabs/pwa-wp/issues?q=is%3Aissue+milestone%3A0.7+is%3Aclosed) and [26 merged pull requests](https://github.com/GoogleChromeLabs/pwa-wp/pulls?q=is%3Apr+is%3Amerged+milestone%3A0.7+-label%3Adependencies) (aside from [dependency updates](https://github.com/GoogleChromeLabs/pwa-wp/pulls?q=is%3Apr+is%3Amerged+milestone%3A0.7+label%3Adependencies) including updating Workbox to v6.5.3).
 
 For a full list of issues and pull requests, see the [0.7 milestone](https://github.com/GoogleChromeLabs/pwa-wp/milestone/7?closed=1). Compare all changes in [0.6.0...0.7.0](https://github.com/GoogleChromeLabs/pwa-wp/compare/0.6.0...0.7.0).
 
