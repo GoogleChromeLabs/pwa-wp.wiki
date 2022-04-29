@@ -15,12 +15,17 @@ For a full list of issues and pull requests, see the [0.7 milestone](https://git
 * Update `wp_register_service_worker_caching_route()` to reflect change to underlying register method. https://github.com/GoogleChromeLabs/pwa-wp/pull/424
 * Automatically reload the offline page once the user is back online. https://github.com/GoogleChromeLabs/pwa-wp/issues/438, https://github.com/GoogleChromeLabs/pwa-wp/pull/697, https://github.com/GoogleChromeLabs/pwa-wp/pull/763, https://github.com/GoogleChromeLabs/pwa-wp/pull/716
 * Only unauthenticate user when `parse_query` is for the main query, fixing PHP notice for `is_offline()` being called incorrectly. https://github.com/GoogleChromeLabs/pwa-wp/issues/538, https://github.com/GoogleChromeLabs/pwa-wp/pull/712
+* Use `plugins_url()` to allow for filtering of Workbox.js script URLs so they can be loaded from CDN. https://github.com/GoogleChromeLabs/pwa-wp/issues/543, https://github.com/GoogleChromeLabs/pwa-wp/pull/600
+* Don't flush rewrite rules on every admin request. https://github.com/GoogleChromeLabs/pwa-wp/pull/544
+* Update error messages placeholders to use Mustache tags instead of HTML comments to avoid stripping by minifiers. https://github.com/GoogleChromeLabs/pwa-wp/issues/709, https://github.com/GoogleChromeLabs/pwa-wp/pull/720
 
 ### Web App Manifest
 
 * Add short name field in General Settings when Site Title is longer than 12 characters. https://github.com/GoogleChromeLabs/pwa-wp/issues/210, https://github.com/GoogleChromeLabs/pwa-wp/pull/691
 * Warn when no Site Icon set, when it is too small, or when a PNG is not being used. https://github.com/GoogleChromeLabs/pwa-wp/issues/229, https://github.com/GoogleChromeLabs/pwa-wp/pull/702
 * Facilitate indicating the site icon as being maskable. https://github.com/GoogleChromeLabs/pwa-wp/issues/304, https://github.com/GoogleChromeLabs/pwa-wp/pull/698, https://github.com/GoogleChromeLabs/pwa-wp/pull/770
+* Output link/meta tags depending on web app manifest display value. https://github.com/GoogleChromeLabs/pwa-wp/pull/581
+* Make `apple-touch-startup-image` link tags filterable. https://github.com/GoogleChromeLabs/pwa-wp/issues/586, https://github.com/GoogleChromeLabs/pwa-wp/pull/595
 
 ### HTTPS
 
@@ -28,9 +33,11 @@ For a full list of issues and pull requests, see the [0.7 milestone](https://git
 
 ### Misc
 
-* Introduce PHPStan for static analysis. https://github.com/GoogleChromeLabs/pwa-wp/issues/243, https://github.com/GoogleChromeLabs/pwa-wp/pull/560
+* Introduce PHPStan for static analysis. https://github.com/GoogleChromeLabs/pwa-wp/issues/243, https://github.com/GoogleChromeLabs/pwa-wp/pull/560, https://github.com/GoogleChromeLabs/pwa-wp/pull/563
 * Make README.md canonical, generating readme.txt at build time. https://github.com/GoogleChromeLabs/pwa-wp/pull/400
 * Add Wordpress-VIP-Go standards for PHPCS. https://github.com/GoogleChromeLabs/pwa-wp/issues/471, https://github.com/GoogleChromeLabs/pwa-wp/pull/476
+* Add husky. https://github.com/GoogleChromeLabs/pwa-wp/issues/736, https://github.com/GoogleChromeLabs/pwa-wp/pull/747
+* Fix PHP 8 unit testing. https://github.com/GoogleChromeLabs/pwa-wp/pull/599
 
 ## Props
 
@@ -41,6 +48,10 @@ ankitrox
 szepeviktor
 rutviksavsani
 felixarntz
+diedexx
+moorscode
+jefferyto
+pierlon
 
 Alberto Medina (@amedina), Alejandro Vargas (@avargaz), Daniel Olson (@emaildano), Derek Herman (@derekherman), Erick Hitter (@ethitter), Felix Arntz (@felixarntz), Gary Jones (@GaryJones), Hidetaka Okamoto (@hideokamoto), Ian Dunn (@iandunn), Jeffrey Posnick (@jeffposnick), Jono Alderson (@jono-alderson), Koen Van den Wijngaert (@vdwijngaert), Kurt Zenisek (@KZeni), Pascal Birchler (@swissspidy), Piotr Delawski (@delawski), Weston Ruter (@westonruter)
 
