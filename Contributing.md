@@ -13,6 +13,8 @@ composer install
 npm run build
 ```
 
+For a development environment using wp-env, see https://github.com/GoogleChromeLabs/pwa-wp/pull/778
+
 You may then just activate the plugin in the admin or via [WP-CLI](https://wp-cli.org/): `wp plugin activate pwa`.
 
 Your WordPress install must be configured to serve responses over HTTPS. Without this, your browser will refuse to install the service worker. The exception here is if your WordPress install is located at `localhost`, in which case HTTPS is not required. But in general, WordPress development environments are often located at domains `example.test` or `example.local`, and for them:
