@@ -38,7 +38,7 @@ add_filter( 'web_app_manifest', function( $manifest ) {
 } );
 ```
 
-See also https://github.com/GoogleChromeLabs/pwa-wp/issues/970 in which this setting is proposed to be exposed in the admin.
+See also [#970](https://github.com/GoogleChromeLabs/pwa-wp/issues/970) in which this setting is proposed to be exposed in the admin.
 
 ## Are there downsides to offline reading?
 
