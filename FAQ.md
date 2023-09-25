@@ -38,6 +38,8 @@ add_filter( 'web_app_manifest', function( $manifest ) {
 } );
 ```
 
+See also [#970](https://github.com/GoogleChromeLabs/pwa-wp/issues/970) in which this setting is proposed to be exposed in the admin.
+
 ## Are there downsides to offline reading?
 
 Offline reading is about client-side caching. Offline reading mode will enable a “network-first caching strategy” for page visits. This means that when you click on a link, it will first try to get the latest version from the network. If this fails (or it takes longer than the default 2-second timeout), it will use the cached version if available. There is a [filter](https://github.com/GoogleChromeLabs/pwa-wp/wiki/Service-Worker#page-navigation-caching) to customize the timeout. So there's not really any downside. The only potential problem is that stale content may be served to users on slow connections, but that is probably what they would want.
