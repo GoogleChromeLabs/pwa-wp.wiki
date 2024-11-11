@@ -59,7 +59,7 @@ When you push a commit to your PR, Travis CI will run the PHPUnit tests and snif
 Contributors who want to make a new release, follow these steps:
 
 1. Bump plugin versions in `pwa.php` (×2: the metadata block in the header and also the `PWA_VERSION` constant), and the `Stable tag` in `readme.txt`. Verify via `npx grunt shell:verify_matching_versions`.
-1. Run `npm install; docker run -it --rm --name composer-install -v "$PWD":/app -w /app php:7.0-cli-alpine sh -c "wget -O /tmp/composer.phar https://getcomposer.org/download/latest-2.2.x/composer.phar && php /tmp/composer.phar install"`
+1. Run `npm install; docker run -it --rm --name composer-install -v "$PWD":/app -w /app php:8.0-cli-alpine sh -c "wget -O /tmp/composer.phar https://getcomposer.org/download/latest-2.x/composer.phar && php /tmp/composer.phar install"`
 1. Do `npm run build`.
 1. Install the `pwa.zip` onto a normal WordPress install running a stable release build; do smoke test to ensure it works.
 1. (Optional) Draft blog post about the new release, presumably on Make/Core.
